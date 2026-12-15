@@ -6,99 +6,106 @@ authors:
     affiliation: Georgetown University<br>Data Science and Analytics
     email: eak140@georgetown.edu
 date: 2026-12-13
-bibliography: dsan6000-final.bib
 csl: chicago-17-no-url.csl
 title-block-banner: "#041e42"
 title-block-banner-color: "#e3e3e5"
+code-links:
+  - text: GitHub Repository
+    icon: github
+    href: https://github.com/ekulicki/dsan6000-final-project
 abstract: |
-  Abstract goes here.
+  This project investigates the ability of machine learning models to predict whether a patient will have a subsequent healthcare encounter within 365 days. Synthetic electronic health records for 109 patients were processed using Apache Spark on Amazon Web Services (AWS), establishing a computational pipeline scalable to larger healthcare datasets. Logistic regression and random forest models were trained using historical healthcare utilization and patient characteristics. Both models achieved relatively high recall but low specificity, revealing a trade-off between identifying patients likely to return and incorrectly flagging patients who will not have a follow-up visit. Feature importance analysis revealed that the frequency and recency of previous healthcare encounters were the most informative predictors. Random forest predictions were integrated into an interactive Streamlit dashboard for patient monitoring and healthcare resource allocation. Future work should evaluate this approach using larger, real-world healthcare datasets and explore the prediction of emergent encounters specifically.
+
 ---
 
 ## Introduction {#sec-1}
 
-## Measuring terrain ruggedness {#sec-2}
+Healthcare facilities face challenges in allocating limited resources while meeting patient demand. High utilization rates can place substantial pressure on providers, limiting the time and resources available to address individual patient needs. Providing proactive rather than reactive care may help improve patient outcomes while supporting more efficient healthcare facility operations.
+
+Patients with chronic conditions, such as hypertension, diabetes, and cardiovascular disease, often require recurrent healthcare encounters. Identifying patients who are likely to return to a healthcare facility may help healthcare administrators and providers to prioritize outreach, provide additional resources, and anticipate future utilization rates.
+
+This project explores the ability of machine learning models to predict whether a patient will return to a healthcare facility within one year of a previous encounter. Historical healthcare utilization and patient characteristics are used to train predictive models, identify factors associated with recurrent encounters, and develop an interactive dashboard for proactive patient monitoring. Although the available dataset is relatively small, the computational pipeline is developed using Apache Spark and Amazon Web Services (AWS) to allow scalability to larger healthcare datasets.
+
+## Data Preprocessing {#sec-2}
+The dataset used is the “Synthea synthetic patient generator data in OMOP Common Data Model” from Amazon Web Services (AWS). The original data contains three folders, but only the Fast Healthcare Interoperability Resources folder, labeled `fhir`, was used here. The data contains about 27 MB of medical history data for synthetic patients. While this dataset would fit in Random Access Memory (RAM), this project aims to create code scalable for much larger data so all code is written as if the data does not fit in RAM. 
+
+The dataset contains medical records for 109 unique synthetic patients, including 4,513 healthcare encounters. The FHIR files selected based on the research questions and project goals were as follows: `CarePlan-0.ndjson`, `Condition-0.ndjson`, `Encounter-0.ndjson`, `Encounter-1.ndjson`, `Medication-0.ndjson`, `Observation-0.ndjson`, `MedicationRequest-0.ndjson`, `Patient-0.ndjson`, `Procedure-0.ndjson`, and `Procedure-1.ndjson`. The data was accessed through the following S3 path: `s3a://dsan6000-final/healthcare`.
+
+The engineered binary target label is whether or not a patient will have a follow-up encounter within the next 365 days. The unit of analysis was a completed encounter. For our modeling dataset, encounters that had occurred within the past 365 days were excluded because insufficient time had passed to know whether or not those patients would have future encounters within the following year. Additionally, three encounters in the data were labeled as "ambulatory" visits but had duration times of over 24 hours. An ambulatory visit is one that occurs within a single day with no overnight stay in the facility. It is not possible to know why or in what way those three visits were mislabeled so they were removed from the modeling dataset.  
+
+Predictors were constructed using only information available at or before each encounter to prevent temporal data leakage. Engineered features captured historical healthcare utilization, including the number of previous encounters, medications, conditions, and procedures, as well as the number of days since the previous encounter.
+
+A total of 23 total predictors were used in the modeling dataset including some engineered features such as the number of days since the most recent encounter. Cleaned datasets and engineered features were saved as Parquet files in the AWS S3 bucket. 
+
+All development and analysis were conducted on Amazon Elastic Compute Cloud (EC2) instances. Exploratory Data Analysis (EDA) was performed on a single EC2 instance before three more instances were created for a four-node Apache Spark cluster using the initial instance as the master node and the three additional instances as worker nodes. 
+
+## Exploratory Data Analysis {#sec-3}
+
+EDA revealed insights about the patient population that determined the scope of this project and informed research questions. First, it was discovered that of all the medications requested, the most requests were for three medications used to treat hypertension: amlodipine, lisinopril, and hydrochlorothiazide. There appears to be much higher demand for these medications with over 600 requests each than there is for any other medication, none of which have more than 250 requests. 
+
+However, because hypertension is a condition that requires consistent long-term treatment, it was important to confirm that this high number of requests was not simply due to a small percentage of the patient population who it was requested for repeatedly. To do so, the number of unique patients that each medication was requested for was plotted (Figure $). Other than commonly used pain relievers and antibiotics (acetaminophen, amoxicillin, ibuprofen, naproxen sodium), the three hypertension medications had the highest number of unique patients. These findings suggest that there is a high prevalence of hypertension or hypertension-related conditions in our data and a substantial demand for medications that treat it. 
+
+![Figure 1](images/6000images.png)
+![Figure 2](images/image2.png)
+
+The chronic nature of hypertension often necessitates recurrent healthcare visits and potentially emergent encounters. Most of these follow-ups occur within 365 days of the previous encounter (Figure $). Therefore, we limited the scope of our forecasting to a one-year window. 
+
+![Figure 3](images/image3.png)
+
+The EDA findings reveal a potential unmet need concerning patients who require recurrent healthcare treatment: reducing the burden faced by healthcare facilities to provide the best care possible to patients.
+
+## Predictive Modeling {#sec-4}
+The conclusions drawn from EDA directed the project to focus on patients who have recurrent healthcare encounters. Machine learning models are trained to determine the probability of a patient returning within a year. With that information, a dashboard is built to flag patients with the highest risk of returning. An administrator may review this dashboard and provide any follow-up needed. This may include messaging the patient with additional information or resources that may be beneficial to them. This may also include scheduling a follow-up visit, allowing the facility to anticipate demand and allocate resources accordingly. The goal is to provide proactive care to support smooth facility operations. 
+
+The data was divided chronologically into training, validation, and test sets to prevent data leakage. Encounters occurring before 2017 were assigned to the training set, encounters occurring from 2017 through 2019 were assigned to the validation set, and encounters occurring in 2020 or later were assigned to the test set. The validation set was used for hyperparameter selection, while the test set was reserved for final model evaluation.
+
+Logistic regression (LR) and random forest (RF) models were trained on an EC2 instance using Apache Spark and MLlib. Both models performed similarly across all metrics. The LR model achieved a Receiver Operating Characteristic – Area Under the Curve (ROC-AUC) of 0.790 and an Area Under the Precision – Recall Curve (PR-AUC) of 0.982. The RF model achieved a Receiver Operating Characteristic – Area Under the Curve (ROC-AUC) of 0.802 and an Area under the Precision – Recall Curve (PR-AUC) of 0.983. 
+
+LR only outperformed RF on recall (0.935 and 0.927 for LR and RF, respectively) and F2 score (0.937 and 0.931 for LR and RF, respectively). RF outperformed LR by small margins on ROC-AUC, PR-AUC, precision, specificity, and balanced accuracy.
+
+The classification threshold was held at the default value of 0.5. Increasing this threshold did improve the specificity scores but decreased recall due to an increase in false negative predictions. When forecasting a need for medical care, a false negative has more severe consequences than a false positive. For this reason, the classification threshold is maintained at 0.5.
+
+The two models were compared to a baseline model that only predicted the positive class. Due to a class imbalance in the data, the accuracy of this model was 0.838. However, the LR and RF models did outperform this baseline in ROC-AUC, PR-AUC, specificity, and balanced accuracy. Specificity was the lowest-performing metric for both models at 0.216 for LR and 0.270 for RF. However, these scores are higher than the baseline model’s result of 0.00.
+
+![Figure 4](images/model_performance.png)
 
 
-## Econometric framework {#sec-3}
+Feature importance analysis was conducted to determine which predictors contributed most to the predictions. The predictor with the strongest signal was the number of previous encounters a patient had within the past year. The second strongest signal came from the number of days since the previous encounter. 
+
+![Figure 5](images/feature_importance.png)
+
+Based on performance metrics, I selected RF as my primary model to use for the dashboard, as described below. All results were exported to an S3 bucket, from which the dashboard will be able to retrieve data. 
+
+## Dashboard Development {#sec-5}
+A dashboard concept was developed to make use of these findings for a real-life healthcare facility. Healthcare administrators or providers might use this dashboard to monitor patients most at risk and reach out with any necessary resources. The prototype pictured in Figure $ displays findings from the test data, which is small enough to fit in RAM. However, the goal is to be scalable for large amounts of data, so the dashboard will take a snapshot of all the patient data from the week and the dashboard will produce the results as demonstrated with this smaller dataset. 
+
+The dashboard was developed using Streamlit and hosted on an Amazon EC2 instance. The application was accessed through SSH port forwarding during development. Screenshots of the dashboard are provided below, and the source code is available in the accompanying GitHub repository.
+
+Model predictions and supporting patient-level data were exported to Amazon S3 as Parquet files. DuckDB was used to retrieve and query these files for display in the Streamlit application. This architecture separates model training and inference from the dashboard interface, allowing predictions to be updated without retraining the model each time the application is accessed.
+
+The site contains three pages, all of which have a slider to manually select the monitoring threshold. The default is 0.5 but a site user may set it to any value based on how many patients they are able to prioritize. 
+
+The first page of the dashboard displays an overview of the patient population who may be at risk of returning to the healthcare facility. This page includes the number of flagged patients to review (based on the assigned threshold), the percentage of patients that have been flagged, and the mean probability of returning. 
+
+![Figure 6](images/dashboard1.png)
+
+The second page is for patient monitoring. The flagged patients are listed in descending order based on probability of returning. Clicking on a patient’s ID pulls up their medical history including age, gender, date of most recent encounter, medications, conditions, and procedures. The site user will review their profile to identify any reasons for concern. The user may choose to contact the patient or schedule an appointment if deemed necessary. 
+
+![Figure 7](images/dashboard2.png)
+
+The third page contains information regarding the model’s performance. The team that implemented this dashboard for the hospital may monitor this page to attend to any technical issues that need addressing. 
 
 
-## The direct and indirect effects of ruggedness {#sec-4}
+## Conclusions {#sec-6}
 
+This project demonstrates how historical healthcare utilization data can be leveraged to predict subsequent healthcare encounters and support proactive patient monitoring. Both logistic regression and random forest demonstrated predictive ability, with historical encounter frequency and recency emerging as particularly informative predictors. The integration of model predictions into an interactive dashboard demonstrates a potential application of machine learning in healthcare resource allocation.
 
-## Do slave exports account for Africa's differential effect? {#sec-5}
+One limitation of the current model is that it is unable to distinguish between avoidable and unavoidable follow-up encounters. Not all patients flagged by the dashboard require intervention, leaving some burden on healthcare administrators to make this distinction. Future work could explore predicting emergent encounters specifically, allowing administrators to prioritize patients who may benefit most from outreach and additional resources.
 
+Another limitation is the relatively small, synthetic patient population used for model development and evaluation. The limited availability of training data may have constrained the models' ability to learn complex patterns in healthcare utilization. In a real-world implementation, larger volumes of patient data may improve predictive performance. Future work should evaluate the performance and generalizability of the models using larger, real-world healthcare datasets.
 
-## The distribution of population relative to rugged areas
-
-
-### Subsection 1
-
-
-
-### Subsection 2
-
-
-## Conclusions
 
 
 ## References
 
-::: {#refs}
-:::
-
-
-
-## Examples of inserting figures
-
-Example of inserting figure:
-
-
-```{r}
-
-
-# ![Image title here](images-path-here){#fig-1 width="60%"}
-
-```
-
-```{r, dev = "svg", dev.args=list(bg="transparent")}
-
-
-
-#| label: fig-3
-#| warning: false
-#| code-fold: true
-#| fig-align: center
-#| fig-cap: Results from @nunn_ruggedness_2012, where the causal impact of terrain ruggedness on present-day GDP per capita **reverses direction** when considering African vs. non-African countries!
-# library(tidyverse) |> suppressPackageStartupMessages()
-# rug_df <- read_csv("assets/rugged_data.csv", show_col_types=FALSE)
-# # Compute Box-Cox params
-# bc_params <- car::powerTransform(
-#   object = cbind(
-#     rug_df$rgdppc_2000,
-#     rug_df$rugged
-#   )
-# )
-# rug_df <- rug_df |> mutate(
-#   continent = ifelse(cont_africa == 1, "African", "Non-African"),
-#   gdpc_transformed = rgdppc_2000_m ^ bc_params$lambda[1],
-#   rugged_transformed = rugged ^ bc_params$lambda[2],
-# )
-# rug_df |> ggplot(aes(
-#   x = rugged_transformed,
-#   y = gdpc_transformed
-# )) +
-#   geom_text(aes(label=isocode), size=3) +
-#   geom_smooth(method="lm", fullrange=TRUE) +
-#   facet_wrap(~ continent) +
-#   theme_classic() +
-#   theme(
-#     panel.background = ggplot2::element_rect(fill='transparent'),
-#     plot.background = ggplot2::element_rect(fill='transparent', color=NA),
-#     plot.title = element_text(hjust=0.5),
-#   ) +
-#   labs(
-#     title="Differential Effects of Ruggedness by Continent",
-#     x="Terrain Ruggedness",
-#     y="Log GDP Per Capita, 2000",
-#   )
-```
+Synthea synthetic patient generator data in OMOP Common Data Model was accessed on 11/18/2026 from https://registry.opendata.aws/synthea-omop.

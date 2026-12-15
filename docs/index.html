@@ -27,26 +27,7 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -61,6 +42,9 @@ div.csl-indent {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-e1d3929c1f0f6e65e340bcb02288117b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <style>
 
       .quarto-title-block .quarto-title-banner h1,
@@ -82,7 +66,7 @@ background: #041e42;
 
 <link rel="stylesheet" href="style.css">
 <meta name="citation_title" content="Title">
-<meta name="citation_abstract" content="Abstract goes here.
+<meta name="citation_abstract" content="This project investigates the ability of machine learning models to predict whether a patient will have a subsequent healthcare encounter within 365 days. Synthetic electronic health records for 109 patients were processed using Apache Spark on Amazon Web Services (AWS), establishing a computational pipeline scalable to larger healthcare datasets. Logistic regression and random forest models were trained using historical healthcare utilization and patient characteristics. Both models achieved relatively high recall but low specificity, revealing a trade-off between identifying patients likely to return and incorrectly flagging patients who will not have a follow-up visit. Feature importance analysis revealed that the frequency and recency of previous healthcare encounters were the most informative predictors. Random forest predictions were integrated into an interactive Streamlit dashboard for patient monitoring and healthcare resource allocation. Future work should evaluate this approach using larger, real-world healthcare datasets and explore the prediction of emergent encounters specifically.
 ">
 <meta name="citation_author" content="Ella Kulicki">
 <meta name="citation_publication_date" content="2026-12-13">
@@ -138,13 +122,13 @@ background: #041e42;
     <div>
       <div class="abstract">
         <div class="block-title">Abstract</div>
-        <p>Abstract goes here.</p>
+        <p>This project investigates the ability of machine learning models to predict whether a patient will have a subsequent healthcare encounter within 365 days. Synthetic electronic health records for 109 patients were processed using Apache Spark on Amazon Web Services (AWS), establishing a computational pipeline scalable to larger healthcare datasets. Logistic regression and random forest models were trained using historical healthcare utilization and patient characteristics. Both models achieved relatively high recall but low specificity, revealing a trade-off between identifying patients likely to return and incorrectly flagging patients who will not have a follow-up visit. Feature importance analysis revealed that the frequency and recency of previous healthcare encounters were the most informative predictors. Random forest predictions were integrated into an interactive Streamlit dashboard for patient monitoring and healthcare resource allocation. Future work should evaluate this approach using larger, real-world healthcare datasets and explore the prediction of emergent encounters specifically.</p>
       </div>
     </div>
 
 
     <div class="quarto-other-links-text-target">
-    <div class="quarto-code-links"><div class="quarto-title-meta-heading">Code Links</div><div class="quarto-title-meta-contents"><span style="padding-right: 0.5em;"><a href="https://github.com/ekulicki/dsan6000-final-report/" target="_blank"><i class="bi bi-github"></i>GitHub Repo</a>,</span><span><a href="https://github.com/new?template_name=dsan5650-project-deconfounding&amp;template_owner=jpowerj" target="_blank"><i class="bi bi-box-arrow-up-right"></i>Use This Template</a></span></div></div></div>  </div>
+    <div class="quarto-code-links"><div class="quarto-title-meta-heading">Code Links</div><div class="quarto-title-meta-contents"><span style="padding-right: 0.5em;"><a href="https://github.com/ekulicki/dsan6000-final-report/" target="_blank"><i class="bi bi-github"></i>GitHub Repo</a>,</span><span style="padding-right: 0.5em;"><a href="https://github.com/new?template_name=dsan5650-project-deconfounding&amp;template_owner=jpowerj" target="_blank"><i class="bi bi-box-arrow-up-right"></i>Use This Template</a>,</span><span><a href="https://github.com/ekulicki/dsan6000-final-project"><i class="bi bi-github"></i>GitHub Repository</a></span></div></div></div>  </div>
 </header><div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
 <div id="quarto-sidebar-toc-left" class="sidebar toc-left">
   <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
@@ -152,18 +136,12 @@ background: #041e42;
    
   <ul>
   <li><a href="#sec-1" id="toc-sec-1" class="nav-link active" data-scroll-target="#sec-1"><span class="header-section-number">1</span> Introduction</a></li>
-  <li><a href="#sec-2" id="toc-sec-2" class="nav-link" data-scroll-target="#sec-2"><span class="header-section-number">2</span> Measuring terrain ruggedness</a></li>
-  <li><a href="#sec-3" id="toc-sec-3" class="nav-link" data-scroll-target="#sec-3"><span class="header-section-number">3</span> Econometric framework</a></li>
-  <li><a href="#sec-4" id="toc-sec-4" class="nav-link" data-scroll-target="#sec-4"><span class="header-section-number">4</span> The direct and indirect effects of ruggedness</a></li>
-  <li><a href="#sec-5" id="toc-sec-5" class="nav-link" data-scroll-target="#sec-5"><span class="header-section-number">5</span> Do slave exports account for Africa’s differential effect?</a></li>
-  <li><a href="#the-distribution-of-population-relative-to-rugged-areas" id="toc-the-distribution-of-population-relative-to-rugged-areas" class="nav-link" data-scroll-target="#the-distribution-of-population-relative-to-rugged-areas"><span class="header-section-number">6</span> The distribution of population relative to rugged areas</a>
-  <ul class="collapse">
-  <li><a href="#subsection-1" id="toc-subsection-1" class="nav-link" data-scroll-target="#subsection-1"><span class="header-section-number">6.1</span> Subsection 1</a></li>
-  <li><a href="#subsection-2" id="toc-subsection-2" class="nav-link" data-scroll-target="#subsection-2"><span class="header-section-number">6.2</span> Subsection 2</a></li>
-  </ul></li>
-  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions"><span class="header-section-number">7</span> Conclusions</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">8</span> References</a></li>
-  <li><a href="#examples-of-inserting-figures" id="toc-examples-of-inserting-figures" class="nav-link" data-scroll-target="#examples-of-inserting-figures"><span class="header-section-number">9</span> Examples of inserting figures</a></li>
+  <li><a href="#sec-2" id="toc-sec-2" class="nav-link" data-scroll-target="#sec-2"><span class="header-section-number">2</span> Data Preprocessing</a></li>
+  <li><a href="#sec-3" id="toc-sec-3" class="nav-link" data-scroll-target="#sec-3"><span class="header-section-number">3</span> Exploratory Data Analysis</a></li>
+  <li><a href="#sec-4" id="toc-sec-4" class="nav-link" data-scroll-target="#sec-4"><span class="header-section-number">4</span> Predictive Modeling</a></li>
+  <li><a href="#sec-5" id="toc-sec-5" class="nav-link" data-scroll-target="#sec-5"><span class="header-section-number">5</span> Dashboard Development</a></li>
+  <li><a href="#sec-6" id="toc-sec-6" class="nav-link" data-scroll-target="#sec-6"><span class="header-section-number">6</span> Conclusions</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">7</span> References</a></li>
   </ul>
 </nav>
 </div>
@@ -178,40 +156,87 @@ background: #041e42;
 
 <section id="sec-1" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="sec-1"><span class="header-section-number">1</span> Introduction</h2>
+<p>Healthcare facilities face challenges in allocating limited resources while meeting patient demand. High utilization rates can place substantial pressure on providers, limiting the time and resources available to address individual patient needs. Providing proactive rather than reactive care may help improve patient outcomes while supporting more efficient healthcare facility operations.</p>
+<p>Patients with chronic conditions, such as hypertension, diabetes, and cardiovascular disease, often require recurrent healthcare encounters. Identifying patients who are likely to return to a healthcare facility may help healthcare administrators and providers to prioritize outreach, provide additional resources, and anticipate future utilization rates.</p>
+<p>This project explores the ability of machine learning models to predict whether a patient will return to a healthcare facility within one year of a previous encounter. Historical healthcare utilization and patient characteristics are used to train predictive models, identify factors associated with recurrent encounters, and develop an interactive dashboard for proactive patient monitoring. Although the available dataset is relatively small, the computational pipeline is developed using Apache Spark and Amazon Web Services (AWS) to allow scalability to larger healthcare datasets.</p>
 </section>
 <section id="sec-2" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="sec-2"><span class="header-section-number">2</span> Measuring terrain ruggedness</h2>
+<h2 data-number="2" class="anchored" data-anchor-id="sec-2"><span class="header-section-number">2</span> Data Preprocessing</h2>
+<p>The dataset used is the “Synthea synthetic patient generator data in OMOP Common Data Model” from Amazon Web Services (AWS). The original data contains three folders, but only the Fast Healthcare Interoperability Resources folder, labeled <code>fhir</code>, was used here. The data contains about 27 MB of medical history data for synthetic patients. While this dataset would fit in Random Access Memory (RAM), this project aims to create code scalable for much larger data so all code is written as if the data does not fit in RAM.</p>
+<p>The dataset contains medical records for 109 unique synthetic patients, including 4,513 healthcare encounters. The FHIR files selected based on the research questions and project goals were as follows: <code>CarePlan-0.ndjson</code>, <code>Condition-0.ndjson</code>, <code>Encounter-0.ndjson</code>, <code>Encounter-1.ndjson</code>, <code>Medication-0.ndjson</code>, <code>Observation-0.ndjson</code>, <code>MedicationRequest-0.ndjson</code>, <code>Patient-0.ndjson</code>, <code>Procedure-0.ndjson</code>, and <code>Procedure-1.ndjson</code>. The data was accessed through the following S3 path: <code>s3a://dsan6000-final/healthcare</code>.</p>
+<p>The engineered binary target label is whether or not a patient will have a follow-up encounter within the next 365 days. The unit of analysis was a completed encounter. For our modeling dataset, encounters that had occurred within the past 365 days were excluded because insufficient time had passed to know whether or not those patients would have future encounters within the following year. Additionally, three encounters in the data were labeled as “ambulatory” visits but had duration times of over 24 hours. An ambulatory visit is one that occurs within a single day with no overnight stay in the facility. It is not possible to know why or in what way those three visits were mislabeled so they were removed from the modeling dataset.</p>
+<p>Predictors were constructed using only information available at or before each encounter to prevent temporal data leakage. Engineered features captured historical healthcare utilization, including the number of previous encounters, medications, conditions, and procedures, as well as the number of days since the previous encounter.</p>
+<p>A total of 23 total predictors were used in the modeling dataset including some engineered features such as the number of days since the most recent encounter. Cleaned datasets and engineered features were saved as Parquet files in the AWS S3 bucket.</p>
+<p>All development and analysis were conducted on Amazon Elastic Compute Cloud (EC2) instances. Exploratory Data Analysis (EDA) was performed on a single EC2 instance before three more instances were created for a four-node Apache Spark cluster using the initial instance as the master node and the three additional instances as worker nodes.</p>
 </section>
 <section id="sec-3" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="sec-3"><span class="header-section-number">3</span> Econometric framework</h2>
+<h2 data-number="3" class="anchored" data-anchor-id="sec-3"><span class="header-section-number">3</span> Exploratory Data Analysis</h2>
+<p>EDA revealed insights about the patient population that determined the scope of this project and informed research questions. First, it was discovered that of all the medications requested, the most requests were for three medications used to treat hypertension: amlodipine, lisinopril, and hydrochlorothiazide. There appears to be much higher demand for these medications with over 600 requests each than there is for any other medication, none of which have more than 250 requests.</p>
+<p>However, because hypertension is a condition that requires consistent long-term treatment, it was important to confirm that this high number of requests was not simply due to a small percentage of the patient population who it was requested for repeatedly. To do so, the number of unique patients that each medication was requested for was plotted (Figure $). Other than commonly used pain relievers and antibiotics (acetaminophen, amoxicillin, ibuprofen, naproxen sodium), the three hypertension medications had the highest number of unique patients. These findings suggest that there is a high prevalence of hypertension or hypertension-related conditions in our data and a substantial demand for medications that treat it.</p>
+<p><img src="images/6000images.png" class="img-fluid" alt="Figure 1"> <img src="images/image2.png" class="img-fluid" alt="Figure 2"></p>
+<p>The chronic nature of hypertension often necessitates recurrent healthcare visits and potentially emergent encounters. Most of these follow-ups occur within 365 days of the previous encounter (Figure $). Therefore, we limited the scope of our forecasting to a one-year window.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/image3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure 3"><img src="images/image3.png" class="img-fluid figure-img" alt="Figure 3"></a></p>
+<figcaption>Figure 3</figcaption>
+</figure>
+</div>
+<p>The EDA findings reveal a potential unmet need concerning patients who require recurrent healthcare treatment: reducing the burden faced by healthcare facilities to provide the best care possible to patients.</p>
 </section>
 <section id="sec-4" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="sec-4"><span class="header-section-number">4</span> The direct and indirect effects of ruggedness</h2>
+<h2 data-number="4" class="anchored" data-anchor-id="sec-4"><span class="header-section-number">4</span> Predictive Modeling</h2>
+<p>The conclusions drawn from EDA directed the project to focus on patients who have recurrent healthcare encounters. Machine learning models are trained to determine the probability of a patient returning within a year. With that information, a dashboard is built to flag patients with the highest risk of returning. An administrator may review this dashboard and provide any follow-up needed. This may include messaging the patient with additional information or resources that may be beneficial to them. This may also include scheduling a follow-up visit, allowing the facility to anticipate demand and allocate resources accordingly. The goal is to provide proactive care to support smooth facility operations.</p>
+<p>The data was divided chronologically into training, validation, and test sets to prevent data leakage. Encounters occurring before 2017 were assigned to the training set, encounters occurring from 2017 through 2019 were assigned to the validation set, and encounters occurring in 2020 or later were assigned to the test set. The validation set was used for hyperparameter selection, while the test set was reserved for final model evaluation.</p>
+<p>Logistic regression (LR) and random forest (RF) models were trained on an EC2 instance using Apache Spark and MLlib. Both models performed similarly across all metrics. The LR model achieved a Receiver Operating Characteristic – Area Under the Curve (ROC-AUC) of 0.790 and an Area Under the Precision – Recall Curve (PR-AUC) of 0.982. The RF model achieved a Receiver Operating Characteristic – Area Under the Curve (ROC-AUC) of 0.802 and an Area under the Precision – Recall Curve (PR-AUC) of 0.983.</p>
+<p>LR only outperformed RF on recall (0.935 and 0.927 for LR and RF, respectively) and F2 score (0.937 and 0.931 for LR and RF, respectively). RF outperformed LR by small margins on ROC-AUC, PR-AUC, precision, specificity, and balanced accuracy.</p>
+<p>The classification threshold was held at the default value of 0.5. Increasing this threshold did improve the specificity scores but decreased recall due to an increase in false negative predictions. When forecasting a need for medical care, a false negative has more severe consequences than a false positive. For this reason, the classification threshold is maintained at 0.5.</p>
+<p>The two models were compared to a baseline model that only predicted the positive class. Due to a class imbalance in the data, the accuracy of this model was 0.838. However, the LR and RF models did outperform this baseline in ROC-AUC, PR-AUC, specificity, and balanced accuracy. Specificity was the lowest-performing metric for both models at 0.216 for LR and 0.270 for RF. However, these scores are higher than the baseline model’s result of 0.00.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/model_performance.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure 4"><img src="images/model_performance.png" class="img-fluid figure-img" alt="Figure 4"></a></p>
+<figcaption>Figure 4</figcaption>
+</figure>
+</div>
+<p>Feature importance analysis was conducted to determine which predictors contributed most to the predictions. The predictor with the strongest signal was the number of previous encounters a patient had within the past year. The second strongest signal came from the number of days since the previous encounter.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/feature_importance.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure 5"><img src="images/feature_importance.png" class="img-fluid figure-img" alt="Figure 5"></a></p>
+<figcaption>Figure 5</figcaption>
+</figure>
+</div>
+<p>Based on performance metrics, I selected RF as my primary model to use for the dashboard, as described below. All results were exported to an S3 bucket, from which the dashboard will be able to retrieve data.</p>
 </section>
 <section id="sec-5" class="level2" data-number="5">
-<h2 data-number="5" class="anchored" data-anchor-id="sec-5"><span class="header-section-number">5</span> Do slave exports account for Africa’s differential effect?</h2>
-</section>
-<section id="the-distribution-of-population-relative-to-rugged-areas" class="level2" data-number="6">
-<h2 data-number="6" class="anchored" data-anchor-id="the-distribution-of-population-relative-to-rugged-areas"><span class="header-section-number">6</span> The distribution of population relative to rugged areas</h2>
-<section id="subsection-1" class="level3" data-number="6.1">
-<h3 data-number="6.1" class="anchored" data-anchor-id="subsection-1"><span class="header-section-number">6.1</span> Subsection 1</h3>
-</section>
-<section id="subsection-2" class="level3" data-number="6.2">
-<h3 data-number="6.2" class="anchored" data-anchor-id="subsection-2"><span class="header-section-number">6.2</span> Subsection 2</h3>
-</section>
-</section>
-<section id="conclusions" class="level2" data-number="7">
-<h2 data-number="7" class="anchored" data-anchor-id="conclusions"><span class="header-section-number">7</span> Conclusions</h2>
-</section>
-<section id="references" class="level2" data-number="8">
-<h2 data-number="8" class="anchored" data-anchor-id="references"><span class="header-section-number">8</span> References</h2>
-<div id="refs" role="list">
-
+<h2 data-number="5" class="anchored" data-anchor-id="sec-5"><span class="header-section-number">5</span> Dashboard Development</h2>
+<p>A dashboard concept was developed to make use of these findings for a real-life healthcare facility. Healthcare administrators or providers might use this dashboard to monitor patients most at risk and reach out with any necessary resources. The prototype pictured in Figure $ displays findings from the test data, which is small enough to fit in RAM. However, the goal is to be scalable for large amounts of data, so the dashboard will take a snapshot of all the patient data from the week and the dashboard will produce the results as demonstrated with this smaller dataset.</p>
+<p>The dashboard was developed using Streamlit and hosted on an Amazon EC2 instance. The application was accessed through SSH port forwarding during development. Screenshots of the dashboard are provided below, and the source code is available in the accompanying GitHub repository.</p>
+<p>Model predictions and supporting patient-level data were exported to Amazon S3 as Parquet files. DuckDB was used to retrieve and query these files for display in the Streamlit application. This architecture separates model training and inference from the dashboard interface, allowing predictions to be updated without retraining the model each time the application is accessed.</p>
+<p>The site contains three pages, all of which have a slider to manually select the monitoring threshold. The default is 0.5 but a site user may set it to any value based on how many patients they are able to prioritize.</p>
+<p>The first page of the dashboard displays an overview of the patient population who may be at risk of returning to the healthcare facility. This page includes the number of flagged patients to review (based on the assigned threshold), the percentage of patients that have been flagged, and the mean probability of returning.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/dashboard1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure 6"><img src="images/dashboard1.png" class="img-fluid figure-img" alt="Figure 6"></a></p>
+<figcaption>Figure 6</figcaption>
+</figure>
 </div>
+<p>The second page is for patient monitoring. The flagged patients are listed in descending order based on probability of returning. Clicking on a patient’s ID pulls up their medical history including age, gender, date of most recent encounter, medications, conditions, and procedures. The site user will review their profile to identify any reasons for concern. The user may choose to contact the patient or schedule an appointment if deemed necessary.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/dashboard2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure 7"><img src="images/dashboard2.png" class="img-fluid figure-img" alt="Figure 7"></a></p>
+<figcaption>Figure 7</figcaption>
+</figure>
+</div>
+<p>The third page contains information regarding the model’s performance. The team that implemented this dashboard for the hospital may monitor this page to attend to any technical issues that need addressing.</p>
 </section>
-<section id="examples-of-inserting-figures" class="level2" data-number="9">
-<h2 data-number="9" class="anchored" data-anchor-id="examples-of-inserting-figures"><span class="header-section-number">9</span> Examples of inserting figures</h2>
-<p>Example of inserting figure:</p>
+<section id="sec-6" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="sec-6"><span class="header-section-number">6</span> Conclusions</h2>
+<p>This project demonstrates how historical healthcare utilization data can be leveraged to predict subsequent healthcare encounters and support proactive patient monitoring. Both logistic regression and random forest demonstrated predictive ability, with historical encounter frequency and recency emerging as particularly informative predictors. The integration of model predictions into an interactive dashboard demonstrates a potential application of machine learning in healthcare resource allocation.</p>
+<p>One limitation of the current model is that it is unable to distinguish between avoidable and unavoidable follow-up encounters. Not all patients flagged by the dashboard require intervention, leaving some burden on healthcare administrators to make this distinction. Future work could explore predicting emergent encounters specifically, allowing administrators to prioritize patients who may benefit most from outreach and additional resources.</p>
+<p>Another limitation is the relatively small, synthetic patient population used for model development and evaluation. The limited availability of training data may have constrained the models’ ability to learn complex patterns in healthcare utilization. In a real-world implementation, larger volumes of patient data may improve predictive performance. Future work should evaluate the performance and generalizability of the models using larger, real-world healthcare datasets.</p>
+</section>
+<section id="references" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="references"><span class="header-section-number">7</span> References</h2>
+<p>Synthea synthetic patient generator data in OMOP Common Data Model was accessed on 11/18/2026 from https://registry.opendata.aws/synthea-omop.</p>
 </section>
 
 </main>
@@ -693,6 +718,38 @@ background: #041e42;
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

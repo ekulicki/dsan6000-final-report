@@ -1,0 +1,505 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Title},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Title}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{DSAN 6000: Big Data and Cloud Computing}
+\author{Ella Kulicki}
+\date{2026-12-13}
+\begin{document}
+\maketitle
+\begin{abstract}
+This project investigates the ability of machine learning models to
+predict whether a patient will have a subsequent healthcare encounter
+within 365 days. Synthetic electronic health records for 109 patients
+were processed using Apache Spark on Amazon Web Services (AWS),
+establishing a computational pipeline scalable to larger healthcare
+datasets. Logistic regression and random forest models were trained
+using historical healthcare utilization and patient characteristics.
+Both models achieved relatively high recall but low specificity,
+revealing a trade-off between identifying patients likely to return and
+incorrectly flagging patients who will not have a follow-up visit.
+Feature importance analysis revealed that the frequency and recency of
+previous healthcare encounters were the most informative predictors.
+Random forest predictions were integrated into an interactive Streamlit
+dashboard for patient monitoring and healthcare resource allocation.
+Future work should evaluate this approach using larger, real-world
+healthcare datasets and explore the prediction of emergent encounters
+specifically.
+\end{abstract}
+
+
+\subsection{Introduction}\label{sec-1}
+
+Healthcare facilities face challenges in allocating limited resources
+while meeting patient demand. High utilization rates can place
+substantial pressure on providers, limiting the time and resources
+available to address individual patient needs. Providing proactive
+rather than reactive care may help improve patient outcomes while
+supporting more efficient healthcare facility operations.
+
+Patients with chronic conditions, such as hypertension, diabetes, and
+cardiovascular disease, often require recurrent healthcare encounters.
+Identifying patients who are likely to return to a healthcare facility
+may help healthcare administrators and providers to prioritize outreach,
+provide additional resources, and anticipate future utilization rates.
+
+This project explores the ability of machine learning models to predict
+whether a patient will return to a healthcare facility within one year
+of a previous encounter. Historical healthcare utilization and patient
+characteristics are used to train predictive models, identify factors
+associated with recurrent encounters, and develop an interactive
+dashboard for proactive patient monitoring. Although the available
+dataset is relatively small, the computational pipeline is developed
+using Apache Spark and Amazon Web Services (AWS) to allow scalability to
+larger healthcare datasets.
+
+\subsection{Data Preprocessing}\label{sec-2}
+
+The dataset used is the ``Synthea synthetic patient generator data in
+OMOP Common Data Model'' from Amazon Web Services (AWS). The original
+data contains three folders, but only the Fast Healthcare
+Interoperability Resources folder, labeled \texttt{fhir}, was used here.
+The data contains about 27 MB of medical history data for synthetic
+patients. While this dataset would fit in Random Access Memory (RAM),
+this project aims to create code scalable for much larger data so all
+code is written as if the data does not fit in RAM.
+
+The dataset contains medical records for 109 unique synthetic patients,
+including 4,513 healthcare encounters. The FHIR files selected based on
+the research questions and project goals were as follows:
+\texttt{CarePlan-0.ndjson}, \texttt{Condition-0.ndjson},
+\texttt{Encounter-0.ndjson}, \texttt{Encounter-1.ndjson},
+\texttt{Medication-0.ndjson}, \texttt{Observation-0.ndjson},
+\texttt{MedicationRequest-0.ndjson}, \texttt{Patient-0.ndjson},
+\texttt{Procedure-0.ndjson}, and \texttt{Procedure-1.ndjson}. The data
+was accessed through the following S3 path:
+\texttt{s3a://dsan6000-final/healthcare}.
+
+The engineered binary target label is whether or not a patient will have
+a follow-up encounter within the next 365 days. The unit of analysis was
+a completed encounter. For our modeling dataset, encounters that had
+occurred within the past 365 days were excluded because insufficient
+time had passed to know whether or not those patients would have future
+encounters within the following year. Additionally, three encounters in
+the data were labeled as ``ambulatory'' visits but had duration times of
+over 24 hours. An ambulatory visit is one that occurs within a single
+day with no overnight stay in the facility. It is not possible to know
+why or in what way those three visits were mislabeled so they were
+removed from the modeling dataset.
+
+Predictors were constructed using only information available at or
+before each encounter to prevent temporal data leakage. Engineered
+features captured historical healthcare utilization, including the
+number of previous encounters, medications, conditions, and procedures,
+as well as the number of days since the previous encounter.
+
+A total of 23 total predictors were used in the modeling dataset
+including some engineered features such as the number of days since the
+most recent encounter. Cleaned datasets and engineered features were
+saved as Parquet files in the AWS S3 bucket.
+
+All development and analysis were conducted on Amazon Elastic Compute
+Cloud (EC2) instances. Exploratory Data Analysis (EDA) was performed on
+a single EC2 instance before three more instances were created for a
+four-node Apache Spark cluster using the initial instance as the master
+node and the three additional instances as worker nodes.
+
+\subsection{Exploratory Data Analysis}\label{sec-3}
+
+EDA revealed insights about the patient population that determined the
+scope of this project and informed research questions. First, it was
+discovered that of all the medications requested, the most requests were
+for three medications used to treat hypertension: amlodipine,
+lisinopril, and hydrochlorothiazide. There appears to be much higher
+demand for these medications with over 600 requests each than there is
+for any other medication, none of which have more than 250 requests.
+
+However, because hypertension is a condition that requires consistent
+long-term treatment, it was important to confirm that this high number
+of requests was not simply due to a small percentage of the patient
+population who it was requested for repeatedly. To do so, the number of
+unique patients that each medication was requested for was plotted
+(Figure \$). Other than commonly used pain relievers and antibiotics
+(acetaminophen, amoxicillin, ibuprofen, naproxen sodium), the three
+hypertension medications had the highest number of unique patients.
+These findings suggest that there is a high prevalence of hypertension
+or hypertension-related conditions in our data and a substantial demand
+for medications that treat it.
+
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 1}]{images/6000images.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 2}]{images/image2.png}}
+
+The chronic nature of hypertension often necessitates recurrent
+healthcare visits and potentially emergent encounters. Most of these
+follow-ups occur within 365 days of the previous encounter (Figure \$).
+Therefore, we limited the scope of our forecasting to a one-year window.
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{images/image3.png}}
+
+}
+
+\caption{Figure 3}
+
+\end{figure}%
+
+The EDA findings reveal a potential unmet need concerning patients who
+require recurrent healthcare treatment: reducing the burden faced by
+healthcare facilities to provide the best care possible to patients.
+
+\subsection{Predictive Modeling}\label{sec-4}
+
+The conclusions drawn from EDA directed the project to focus on patients
+who have recurrent healthcare encounters. Machine learning models are
+trained to determine the probability of a patient returning within a
+year. With that information, a dashboard is built to flag patients with
+the highest risk of returning. An administrator may review this
+dashboard and provide any follow-up needed. This may include messaging
+the patient with additional information or resources that may be
+beneficial to them. This may also include scheduling a follow-up visit,
+allowing the facility to anticipate demand and allocate resources
+accordingly. The goal is to provide proactive care to support smooth
+facility operations.
+
+The data was divided chronologically into training, validation, and test
+sets to prevent data leakage. Encounters occurring before 2017 were
+assigned to the training set, encounters occurring from 2017 through
+2019 were assigned to the validation set, and encounters occurring in
+2020 or later were assigned to the test set. The validation set was used
+for hyperparameter selection, while the test set was reserved for final
+model evaluation.
+
+Logistic regression (LR) and random forest (RF) models were trained on
+an EC2 instance using Apache Spark and MLlib. Both models performed
+similarly across all metrics. The LR model achieved a Receiver Operating
+Characteristic -- Area Under the Curve (ROC-AUC) of 0.790 and an Area
+Under the Precision -- Recall Curve (PR-AUC) of 0.982. The RF model
+achieved a Receiver Operating Characteristic -- Area Under the Curve
+(ROC-AUC) of 0.802 and an Area under the Precision -- Recall Curve
+(PR-AUC) of 0.983.
+
+LR only outperformed RF on recall (0.935 and 0.927 for LR and RF,
+respectively) and F2 score (0.937 and 0.931 for LR and RF,
+respectively). RF outperformed LR by small margins on ROC-AUC, PR-AUC,
+precision, specificity, and balanced accuracy.
+
+The classification threshold was held at the default value of 0.5.
+Increasing this threshold did improve the specificity scores but
+decreased recall due to an increase in false negative predictions. When
+forecasting a need for medical care, a false negative has more severe
+consequences than a false positive. For this reason, the classification
+threshold is maintained at 0.5.
+
+The two models were compared to a baseline model that only predicted the
+positive class. Due to a class imbalance in the data, the accuracy of
+this model was 0.838. However, the LR and RF models did outperform this
+baseline in ROC-AUC, PR-AUC, specificity, and balanced accuracy.
+Specificity was the lowest-performing metric for both models at 0.216
+for LR and 0.270 for RF. However, these scores are higher than the
+baseline model's result of 0.00.
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{images/model_performance.png}}
+
+}
+
+\caption{Figure 4}
+
+\end{figure}%
+
+Feature importance analysis was conducted to determine which predictors
+contributed most to the predictions. The predictor with the strongest
+signal was the number of previous encounters a patient had within the
+past year. The second strongest signal came from the number of days
+since the previous encounter.
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{images/feature_importance.png}}
+
+}
+
+\caption{Figure 5}
+
+\end{figure}%
+
+Based on performance metrics, I selected RF as my primary model to use
+for the dashboard, as described below. All results were exported to an
+S3 bucket, from which the dashboard will be able to retrieve data.
+
+\subsection{Dashboard Development}\label{sec-5}
+
+A dashboard concept was developed to make use of these findings for a
+real-life healthcare facility. Healthcare administrators or providers
+might use this dashboard to monitor patients most at risk and reach out
+with any necessary resources. The prototype pictured in Figure \$
+displays findings from the test data, which is small enough to fit in
+RAM. However, the goal is to be scalable for large amounts of data, so
+the dashboard will take a snapshot of all the patient data from the week
+and the dashboard will produce the results as demonstrated with this
+smaller dataset.
+
+The dashboard was developed using Streamlit and hosted on an Amazon EC2
+instance. The application was accessed through SSH port forwarding
+during development. Screenshots of the dashboard are provided below, and
+the source code is available in the accompanying GitHub repository.
+
+Model predictions and supporting patient-level data were exported to
+Amazon S3 as Parquet files. DuckDB was used to retrieve and query these
+files for display in the Streamlit application. This architecture
+separates model training and inference from the dashboard interface,
+allowing predictions to be updated without retraining the model each
+time the application is accessed.
+
+The site contains three pages, all of which have a slider to manually
+select the monitoring threshold. The default is 0.5 but a site user may
+set it to any value based on how many patients they are able to
+prioritize.
+
+The first page of the dashboard displays an overview of the patient
+population who may be at risk of returning to the healthcare facility.
+This page includes the number of flagged patients to review (based on
+the assigned threshold), the percentage of patients that have been
+flagged, and the mean probability of returning.
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{images/dashboard1.png}}
+
+}
+
+\caption{Figure 6}
+
+\end{figure}%
+
+The second page is for patient monitoring. The flagged patients are
+listed in descending order based on probability of returning. Clicking
+on a patient's ID pulls up their medical history including age, gender,
+date of most recent encounter, medications, conditions, and procedures.
+The site user will review their profile to identify any reasons for
+concern. The user may choose to contact the patient or schedule an
+appointment if deemed necessary.
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{images/dashboard2.png}}
+
+}
+
+\caption{Figure 7}
+
+\end{figure}%
+
+The third page contains information regarding the model's performance.
+The team that implemented this dashboard for the hospital may monitor
+this page to attend to any technical issues that need addressing.
+
+\subsection{Conclusions}\label{sec-6}
+
+This project demonstrates how historical healthcare utilization data can
+be leveraged to predict subsequent healthcare encounters and support
+proactive patient monitoring. Both logistic regression and random forest
+demonstrated predictive ability, with historical encounter frequency and
+recency emerging as particularly informative predictors. The integration
+of model predictions into an interactive dashboard demonstrates a
+potential application of machine learning in healthcare resource
+allocation.
+
+One limitation of the current model is that it is unable to distinguish
+between avoidable and unavoidable follow-up encounters. Not all patients
+flagged by the dashboard require intervention, leaving some burden on
+healthcare administrators to make this distinction. Future work could
+explore predicting emergent encounters specifically, allowing
+administrators to prioritize patients who may benefit most from outreach
+and additional resources.
+
+Another limitation is the relatively small, synthetic patient population
+used for model development and evaluation. The limited availability of
+training data may have constrained the models' ability to learn complex
+patterns in healthcare utilization. In a real-world implementation,
+larger volumes of patient data may improve predictive performance.
+Future work should evaluate the performance and generalizability of the
+models using larger, real-world healthcare datasets.
+
+\subsection{References}\label{references}
+
+Synthea synthetic patient generator data in OMOP Common Data Model was
+accessed on 11/18/2026 from https://registry.opendata.aws/synthea-omop.
+
+
+
+
+\end{document}
